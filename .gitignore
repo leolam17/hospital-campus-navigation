@@ -1,0 +1,16 @@
+__pycache__/
+.pytest_cache/
+.venv/
+frontend/node_modules/
+.DS_Store
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local recordings and logs
+*.webm
+*.log

@@ -1,0 +1,14 @@
+services:
+  campus:
+    build: .
+    ports:
+      - "${HOSPITAL_PORT:-4173}:4173"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "from urllib.request import urlopen; urlopen('http://127.0.0.1:4173/').read()"
+      interval: 2s
+      timeout: 3s
+      retries: 30

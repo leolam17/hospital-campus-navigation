@@ -1,0 +1,12 @@
+.git
+.venv
+__pycache__
+.pytest_cache
+.DS_Store
+frontend/node_modules
+frontend/dist
+frontend/tests
+tests
+docs
+requirements-test.txt
+*.webm

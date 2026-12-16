@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>院區導航｜版面方向比較</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf0f4;color:#14202d;font-family:Inter,"PingFang TC","Noto Sans CJK TC",sans-serif;font-size:14px}
+main{max-width:1390px;margin:auto;padding:48px 28px 64px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,4.5vw,49px);letter-spacing:-.04em;line-height:1.1}
+header p{margin-top:12px;color:#4b5868;line-height:1.6}
+.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:31px}
+article{min-width:0;background:#fff;border:1px solid #cbd3de;border-radius:15px;overflow:hidden}
+.preview{height:302px;position:relative;overflow:hidden;isolation:isolate}
+.desc{padding:19px 19px 22px}
+h2{font-size:20px;line-height:1.3}
+.desc p{margin:8px 0 13px;color:#455263;line-height:1.55;min-height:44px}
+.desc a{color:#1c49a7;text-underline-offset:3px;font-size:13px}
+.badge{display:inline-block;border:1px solid #b6ccfa;background:#eff4ff;color:#274a92;border-radius:10px;font-size:10px;padding:2px 6px;margin-left:5px;vertical-align:middle}
+.map{position:absolute;inset:0;overflow:hidden;background-color:#e9eef8;background-image:linear-gradient(#cdd9ea80 1px,transparent 1px),linear-gradient(90deg,#cdd9ea80 1px,transparent 1px);background-size:19px 19px}
+.map span{position:absolute;border:1px solid #6e87b7;background:#d4e1fa;border-radius:3px;display:grid;place-items:center;color:#233c66;font-size:11px;font-weight:650}
+.map .hall{background:#fff;border-color:#829bc0;border-radius:2px;left:9%;right:9%;top:47%;height:22%}
+.map .one{left:12%;width:24%;height:25%;top:22%}
+.map .two{left:39%;width:24%;height:25%;top:22%}
+.map .three{left:66%;width:21%;height:25%;top:22%}
+.map .four{left:22%;width:26%;height:17%;top:69%}
+.map .five{left:52%;width:27%;height:17%;top:69%}
+.map .track{left:18%;width:65%;height:16%;top:58%;border:0;border-bottom:5px solid #235fdb;border-right:5px solid #235fdb;border-radius:0 0 9px 0;background:transparent}
+.map .track::before,.map .track::after{content:"";display:block;position:absolute;width:10px;height:10px;border:2px solid #fff;background:#235fdb;border-radius:50%;box-shadow:0 0 0 1px #235fdb}
+.map .track::before{left:-4px;bottom:-8px}.map .track::after{right:-8px;top:-3px}
+.a .map{inset:34px 0 31px}
+.map-name{position:absolute;top:0;inset-inline:0;height:36px;display:flex;align-items:center;padding-inline:13px;background:#fff;border-bottom:1px solid #ced9e8;font-size:12px;font-weight:720;color:#1a3862}
+.search-float{position:absolute;top:46px;left:12px;background:#fff;border:1px solid #c6d4e9;border-radius:8px;padding:8px 11px;box-shadow:0 5px 14px #253d6420;font-size:10px;font-weight:650}
+.floors{position:absolute;top:61px;right:12px;display:grid;border:1px solid #c6d4e9;border-radius:7px;overflow:hidden;background:white}
+.floors span{padding:4px 7px;font-size:10px;text-align:center}
+.floors strong{padding:4px 7px;font-size:10px;background:#235fdb;color:#fff}
+.route-dock{position:absolute;inset:auto 0 0;background:#fff;border-top:1px solid #c6d4e9;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:10px}
+.route-dock strong{font-size:15px;color:#1b50ba;white-space:nowrap}
+.b{background:#f8fcfa;padding:16px 17px}
+.b .map{inset:178px 16px 12px;border:1px solid #c5e2d3;border-radius:8px;background-color:#e9f4ed;background-size:15px 15px}
+.b .map span{background:#cfe5d7;border-color:#87ae96;color:#26543f}
+.b .map .hall{background:#fff}.b .map .track{background:transparent;border-color:#178858}
+.b .map .track::before,.b .map .track::after{background:#178858;box-shadow:0 0 0 1px #178858}
+.b h3{color:#174635;font-size:20px;margin-bottom:10px}
+.form-row{border:1px solid #c8ded3;border-radius:7px;background:#fff;min-height:28px;padding:5px 8px;margin-bottom:5px;display:flex;align-items:center;gap:8px;font-size:10px}
+.form-row b{color:#267454;white-space:nowrap}
+.form-button{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:8px;font-size:10px}
+.form-button b{padding:5px 16px;background:#177851;border-radius:5px;color:white}
+.c{background:#fff8ef}
+.atlas-top{position:absolute;inset:0 0 auto;padding:11px 12px;background:#fff;border-bottom:1px solid #e5cfb9;display:flex;justify-content:space-between;gap:4px;font-size:11px;font-weight:700}
+.atlas-top span{color:#7a4b27}
+.c .map{inset:66px 10px 53px 75px;border:1px solid #e5cfb9;border-radius:6px;background-color:#f5e9d9;background-size:17px 17px}
+.c .map span{background:#edd1ae;border-color:#b4895e;color:#56381c}.c .map .hall{background:#fff}
+.c .map .one,.c .map .two{background:#e2d6ec;border-color:#a38ab5;color:#49375d}
+.c .map .track{background:transparent;border-color:#a14a19}
+.c .map .track::before,.c .map .track::after{background:#a14a19;box-shadow:0 0 0 1px #a14a19}
+.atlas-tabs{position:absolute;top:66px;left:10px;width:57px;display:grid;gap:5px;font-size:10px}
+.atlas-tabs span{padding:5px;background:#fff;border:1px solid #e5cfb9;border-radius:5px;text-align:center}
+.atlas-tabs strong{padding:6px;background:#88451e;color:white;border-radius:5px;text-align:center}
+.atlas-caption{position:absolute;left:12px;bottom:17px;font-size:10px;color:#72482b}
+@media(max-width:930px){.choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:28px 15px 42px}.choices{grid-template-columns:1fr;margin-top:21px}.preview{height:277px}.b .map{top:167px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>同一條路線，三種版面</h1>
+  <p>A 座 B1 無障礙泊位 → B 座 8F 兒科病房。以下是套用在本項目的版面示意，原始參考可從各卡片開啟。</p>
+</header>
+<div class="choices">
+<article>
+  <div class="preview a" role="img" aria-label="地圖鋪滿畫面，搜尋浮在左上，樓層切換在右側，路線摘要在底部">
+    <div class="map"><span class="hall"></span><span class="one">影像登記</span><span class="two">CT</span><span class="three">MRI</span><span class="four"></span><span class="five"></span><span class="track"></span></div>
+    <div class="map-name">院區導航</div><div class="search-float">無障礙泊位 → 兒科探訪</div>
+    <div class="floors"><span>3F</span><strong>2F</strong><span>1F</span><span>G</span></div>
+    <div class="route-dock"><span>輪椅 · 前往公眾天橋</span><strong>5 分 19 秒</strong></div>
+  </div>
+  <div class="desc"><h2>A｜地圖優先 <span class="badge">面試推薦</span></h2><p>放大地圖，搜尋與樓層切換浮在圖上。改道時，面試官能看清路線從天橋切換到地面步道。</p><a href="https://www.mazemap.com/industries/healthcare">原始參考 · MazeMap 醫院導覽</a></div>
+</article>
+<article>
+  <div class="preview b" role="img" aria-label="上方依序選擇起點、目的地和出行方式，下方顯示地圖">
+    <h3>你要去哪裏？</h3>
+    <div class="form-row"><b>起點</b> A 座 B1 無障礙泊位</div>
+    <div class="form-row"><b>目的地</b> B 座 8F 兒科探訪</div>
+    <div class="form-button"><span>步行　<strong>輪椅</strong></span><b>規劃路線</b></div>
+    <div class="map"><span class="hall"></span><span class="one"></span><span class="two"></span><span class="three"></span><span class="track"></span></div>
+  </div>
+  <div class="desc"><h2>B｜路線規劃優先</h2><p>上方集中起點、目的地和出行方式，選好後再看地圖。適合第一次到院、需要快速取得指引的訪客。</p><a href="https://www3.ha.org.hk/qeh/tch/imap/index.htm">原始參考 · 伊利沙伯醫院簡易導航</a></div>
+</article>
+<article>
+  <div class="preview c" role="img" aria-label="左側固定顯示樓層索引，右側以分區色呈現樓層平面圖">
+    <div class="atlas-top">院區樓層導覽 <span>A 座 · 門診及醫技</span></div>
+    <div class="atlas-tabs"><span>4F</span><span>3F</span><strong>2F</strong><span>1F</span><span>G</span><span>B1</span></div>
+    <div class="map"><span class="hall"></span><span class="one">影像</span><span class="two">CT</span><span class="three">MRI</span><span class="four"></span><span class="five"></span><span class="track"></span></div>
+    <div class="atlas-caption">A 座 2F · 醫學影像及公眾天橋</div>
+  </div>
+  <div class="desc"><h2>C｜樓層導覽圖冊</h2><p>樓棟與樓層索引固定在側邊，科室、公共區域和通道以色塊區分。適合展示 25 層樓的院區結構。</p><a href="https://www.chop.edu/philadelphia-campus/campus-maps">原始參考 · 費城兒童醫院樓層圖</a></div>
+</article>
+</div>
+</main>
+</body>
+</html>
