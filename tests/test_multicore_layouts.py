@@ -437,4 +437,3 @@ def test_representative_cross_wing_routes_follow_public_connections():
     assert pediatric_visit["status"] == "ok"
     assert any(step["kind"] == "bridge" for step in pediatric_visit["steps"])
     assert emergency_triage["status"] == "ok"
-
